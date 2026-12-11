@@ -904,14 +904,14 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   const st=document.getElementById('h3Stage');if(!st)return;
   const sec=document.getElementById('hero3d'),sky=st.querySelector('.h3-sky'),mid=st.querySelector('.h3-mid'),fg=st.querySelector('.h3-fg'),copy=st.querySelector('.h3-copy'),cap=st.querySelector('.h3-cap');
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const AR=2022/1990, ROOF=.459, HOUSE_X=.335; // roof line and left-house centre, as fractions of the layer image
+  const AR=2045/2000, ROOF=.451, HOUSE_X=.345; // roof line and left-house centre, as fractions of the layer image
   let G={},px=0,py=0,tx=0,ty=0,p=0;
   function geo(){
     const vw=st.clientWidth,vh=st.clientHeight,phone=vw<760;
     const w=phone?Math.max(vw*2.4,vh*1.06/AR):vw*1.04, h=w*AR;
     let left=phone?Math.min(0,Math.max(vw-w,vw/2-HOUSE_X*w)):(vw-w)/2;
     let top=Math.min(0,vh*(phone?.6:(vw>=1000?.5:.57))-ROOF*h);
-    const S=Math.max(Math.max(0,top+h*.891-vh)+vh*.05,vh*.16);     // travel that brings the street fully into view
+    const S=Math.max(Math.max(0,top+h*.892-vh)+vh*.05,vh*.16);     // travel that brings the street fully into view
     G={vw,vh,w,h,S,phone};
     for(const el of [sky,mid,fg]){el.style.setProperty('--sw',w+'px');el.style.setProperty('--sx',left+'px');el.style.setProperty('--sy',top+'px')}
     if(!RM)sec.style.setProperty('--h3-travel',Math.round(Math.min(Math.max(S*2.2,vh*.7),vh*1.3))+'px');
